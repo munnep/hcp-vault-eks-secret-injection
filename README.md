@@ -362,34 +362,34 @@ echo $MY_SECRET
 ### Permission Denied Error
 
 If you see `403 permission denied` in the vault-agent-init logs:
-## ✅ Verify the `vault.hashicorp.com/namespace: "admin"` annotation is present
-## ✅ Check that the Vault role exists and has the correct policy
+- ✅ Verify the `vault.hashicorp.com/namespace: "admin"` annotation is present
+- ✅ Check that the Vault role exists and has the correct policy
 
 ### Connection Refused Error
 
 If you see connection refused to `vault.vault.svc:8200`:
-## ✅ Ensure Helm chart is configured with `injector.externalVaultAddr`
-## ✅ Restart the vault-agent-injector deployment: `kubectl rollout restart deployment vault-agent-injector -n vault`
+- ✅ Ensure Helm chart is configured with `injector.externalVaultAddr`
+- ✅ Restart the vault-agent-injector deployment: `kubectl rollout restart deployment vault-agent-injector -n vault`
 
 ### Template Parsing Error
 
 If you see template parsing errors:
-## ✅ Use `{{ index $data "key-with-hyphens" }}` instead of `{{ $data.key-with-hyphens }}`
+- ✅ Use `{{ index $data "key-with-hyphens" }}` instead of `{{ $data.key-with-hyphens }}`
 
 ---
 
 ## 📚 References
 
-## [Vault Agent Injector Documentation](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/injector/installation)
-## [HCP Vault](https://cloud.hashicorp.com/products/vault)
-## [Kubernetes Auth Method](https://developer.hashicorp.com/vault/docs/auth/kubernetes)
+- [Vault Agent Injector Documentation](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/injector/installation)
+- [HCP Vault](https://cloud.hashicorp.com/products/vault)
+- [Kubernetes Auth Method](https://developer.hashicorp.com/vault/docs/auth/kubernetes)
 
 ---
 
-## ✅ Success Criteria
+- ✅ Success Criteria
 
 When everything is working correctly:
-## ✅ Pod status shows `2/2 Running`
-## ✅ Application logs show the secret value
-## ✅ Secret file exists at `/vault/secrets/db`
-## ✅ No authentication errors in vault-agent-init logs
+- ✅ Pod status shows `2/2 Running`
+- ✅ Application logs show the secret value
+- ✅ Secret file exists at `/vault/secrets/db`
+- ✅ No authentication errors in vault-agent-init logs
