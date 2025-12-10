@@ -17,8 +17,8 @@ This guide shows how to configure the Vault Agent Injector to work with HCP Vaul
 Set up your environment variables to connect to HCP Vault:
 
 ```bash
-export VAULT_TOKEN=hvs.CAESILkkGxlNKBokqHC6OoRIZRxJWda0jK-secret
-export VAULT_ADDR="https://vault-cluster-public-vault-8ba04362.f364634d.z1.hashicorp.cloud:8200"
+export VAULT_TOKEN=hvs.secret
+export VAULT_ADDR="https://vault-cluster-public-vault-unique.f364634d.z1.hashicorp.cloud:8200"
 export VAULT_NAMESPACE="admin"
 ```
 
@@ -38,7 +38,7 @@ helm install vault hashicorp/vault \
   --namespace vault --create-namespace \
   --set "server.enabled=false" \
   --set "injector.enabled=true" \
-  --set "injector.externalVaultAddr=https://vault-cluster-public-vault-8ba04362.f364634d.z1.hashicorp.cloud:8200" \
+  --set "injector.externalVaultAddr=https://vault-cluster-public-vault-unique.f364634d.z1.hashicorp.cloud:8200" \
   --set "injector.authPath=auth/kubernetes"
 ```
 
@@ -269,7 +269,7 @@ spec:
           db-password="{{ index $data "db-password" }}"
           {{- end -}}
         # HCP Vault external address
-        vault.hashicorp.com/agent-inject-server: "https://vault-cluster-public-vault-8ba04362.f364634d.z1.hashicorp.cloud:8200"
+        vault.hashicorp.com/agent-inject-server: "https://vault-cluster-public-vault-unique.f364634d.z1.hashicorp.cloud:8200"
     spec:
       serviceAccountName: myapp-sa
       containers:
